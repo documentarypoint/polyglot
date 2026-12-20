@@ -787,9 +787,17 @@ function handleAuthState(user) {
 
 function openLessonView() {
   if (!currentUser || selectedLanguage !== "Punjabi") return;
+  $("scenarioOverlay").hidden = false;
+  document.body.classList.add("modal-open");
+}
+function beginScenarioLesson() {
+  $("scenarioOverlay").hidden = true;
   resetLesson();
   $("lessonOverlay").hidden = false;
-  document.body.classList.add("modal-open");
+}
+function closeScenarioIntro() {
+  $("scenarioOverlay").hidden = true;
+  document.body.classList.remove("modal-open");
 }
 function closeLessonView() {
   document.dispatchEvent(new Event("polyglot:exit-lesson"));
@@ -801,6 +809,9 @@ function initializeAppUI() {
   populateLanguageSelects();
 
   elements.guestButton.addEventListener("click", handleGuestLogin);
+  $("scenarioStartButton").addEventListener("click", beginScenarioLesson);
+  $("scenarioCloseButton").addEventListener("click", closeScenarioIntro);
+  $("proDemoButton").addEventListener("click", () => showAuthOverlay("Punjabi", "signup"));
   elements.authCloseButton.addEventListener("click", hideAuthOverlay);
   elements.loginNavButton.addEventListener("click", () => showAuthOverlay("", "login"));
   elements.heroStartButton.addEventListener("click", () => showAuthOverlay("", "signup"));
