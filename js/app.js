@@ -72,6 +72,7 @@ const $ = (id) => document.getElementById(id);
 
 const elements = {
   authOverlay: $("authOverlay"),
+  authCloseButton: $("authCloseButton"),
   authActions: $("authActions"),
   profileSetupActions: $("profileSetupActions"),
   authMessage: $("authMessage"),
@@ -702,6 +703,13 @@ function initializeAppUI() {
   populateLanguageSelects();
 
   elements.guestButton.addEventListener("click", handleGuestLogin);
+  elements.authCloseButton.addEventListener("click", () => {
+    if (currentUser && currentProfile?.nativeLanguage && currentProfile?.targetLanguage) {
+      hideAuthOverlay();
+      return;
+    }
+    setMessage("Please sign in or continue as a guest to start learning.", "error");
+  });
   elements.registerButton.addEventListener("click", handleRegistration);
   elements.loginButton.addEventListener("click", handleLogin);
   elements.savePreferencesButton.addEventListener(
