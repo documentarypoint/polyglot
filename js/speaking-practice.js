@@ -21,5 +21,6 @@ export function initSpeakingPractice(){
   recognition.onend=()=>{if(!recording&&root.dataset.state!=="recording")return;recording=false;if(latestTranscript)finishRecognition();else{setState("ready");status.textContent="No words were recognized. Please try again.";}};try{recognition.start();}catch(error){recording=false;setState("ready");status.textContent="Could not start the microphone. Please try again.";}
  };
  listenButton.addEventListener("click",speakTarget);startButton.addEventListener("click",beginRecording);stopButton.addEventListener("click",()=>{if(recognition&&recording){status.textContent="Finishing your recording…";recognition.stop();}});retryButton.addEventListener("click",()=>{latestTranscript="";transcript.textContent="";continueButton.hidden=true;status.textContent="Listen to the sample, then tap the microphone.";setState("ready");});
+ document.addEventListener("polyglot:exit-lesson",()=>{if(recognition&&recording){recording=false;try{recognition.abort();}catch(error){}setState("ready");}});
  if(!Recognition)showUnsupported();setState("ready");
 }
