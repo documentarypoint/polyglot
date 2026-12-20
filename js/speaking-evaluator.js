@@ -52,7 +52,10 @@ export async function evaluateSpeaking(targetText, userTranscript, audioBlob = n
     Math.round(similarity(heard, variant) * 100)
   ));
 
-  const targetWords = target.split(" ");
+  const bestVariant = variants.reduce((best, variant) =>
+    similarity(heard, variant) > similarity(heard, best) ? variant : best
+  , target);
+  const targetWords = bestVariant.split(" ");
   const heardWords = heard.split(" ");
   const wordsToPractice = targetWords.filter(word =>
     !heardWords.some(heardWord => similarity(word, heardWord) >= 0.72)
