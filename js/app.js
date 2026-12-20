@@ -778,7 +778,7 @@ function initializeAppUI() {
       return;
     }
     window.speechSynthesis.cancel();
-    const greeting = new SpeechSynthesisUtterance("Namaste, kya haal hai?");
+    const greeting = new SpeechSynthesisUtterance("नमस्ते, क्या हाल है?");
     greeting.lang = "hi-IN";
     greeting.rate = 0.88;
     window.speechSynthesis.speak(greeting);
