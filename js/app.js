@@ -93,9 +93,7 @@ const elements = {
   bottomStartButton: $("bottomStartButton"),
   previewAudioButton: $("previewAudioButton"),
   headerStats: $("headerStats"),
-  welcomeStrip: $("welcomeStrip"),
   lessonSection: $("lesson"),
-  historySection: $("history"),
   authTitle: $("authTitle"),
   authDescription: $("authDescription"),
   authActions: $("authActions"),
@@ -116,9 +114,6 @@ const elements = {
   grid: $("languageGrid"),
   xp: $("xp"),
   streak: $("streak"),
-  totalXP: $("totalXP"),
-  completedCount: $("completedCount"),
-  historyStreak: $("historyStreak"),
   historyList: $("historyList"),
 
   lessonTitle: $("lessonTitle"),
@@ -130,8 +125,6 @@ const elements = {
   progressBar: $("progressBar"),
   questionCount: $("questionCount"),
 
-  welcomeTitle: $("welcomeTitle"),
-  welcomeSubtitle: $("welcomeSubtitle")
 };
 
 let currentUser = null;
@@ -292,6 +285,21 @@ async function refreshLearningData() {
     $("dashboardStreak").textContent = progress.streak || 0;
     $("dashboardLessons").textContent = `${completed.includes(LESSON_ID) ? 1 : 0}/1`;
     const vocabularyProgress = completed.includes(LESSON_ID) ? 100 : 0;
+    if (completed.includes(LESSON_ID)) {
+      $("level1Status").textContent = "COMPLETED";
+      $("level1Node").classList.remove("active");
+      $("level1Node").classList.add("completed");
+      $("level2Node").classList.remove("locked");
+      $("level2Node").classList.add("unlocked-coming-soon");
+      $("level2Node").querySelector("span").textContent = "02";
+      $("level2Status").textContent = "UNLOCKED · COMING SOON";
+      $("section1Status").textContent = "✓ Section 1 · Completed";
+      $("section1Status").className = "section-done";
+      $("section2Status").textContent = "● Section 2 · Active";
+      $("section2Status").className = "section-current";
+    }
+    $("skillPronunciation").textContent = vocabularyProgress + "%";
+    $("skillPronunciationBar").style.width = vocabularyProgress + "%";
     $("skillVocabulary").textContent = vocabularyProgress + "%";
     $("skillVocabularyBar").style.width = vocabularyProgress + "%";
     $("skillListening").textContent = vocabularyProgress + "%";
@@ -531,7 +539,8 @@ async function checkAnswer() {
 
 async function finishLesson() {
   if (!currentUser) return;
-  const totalScore = score + (speakingScore >= 75 ? 1 : 0);
+  if (score < 4 || speakingScore < 75) return;
+  const totalScore = score + 1;
   const totalQuestions = questions.length + 1;
   const percentage = Math.round((totalScore / totalQuestions) * 100);
   if (percentage < 75) return;
@@ -839,7 +848,7 @@ function initializeAppUI() {
     const percentage = Math.round((combined / (questions.length + 1)) * 100);
     const continueButton = $("speakingContinueButton");
     const restartButton = $("speakingRestartButton");
-    if (percentage >= 75) {
+    if (score >= 4 && speakingScore >= 75) {
       continueButton.hidden = false;
       $("speakingResultNote").textContent += " Your full lesson score is " + percentage + "% (75% required).";
       restartButton.hidden = true;
