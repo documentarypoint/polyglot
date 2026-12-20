@@ -88,15 +88,15 @@
       <section class="unit-section"><div class="dashboard-section-heading"><div><span class="eyebrow">PUNJABI · UNIT 01</span><h2>Your learning path</h2><p>Complete each level with at least 75% to unlock the next.</p></div><span class="unit-status">IN PROGRESS</span></div>
         <article class="active-unit-card"><div class="unit-card-top"><div><span class="eyebrow">CONTINUE WHERE YOU LEFT OFF</span><h3>First conversations</h3><p>Greetings, introductions and everyday expressions.</p></div><span class="unit-illustration">🌱</span></div>
           <div class="level-path" id="levelPath">
-            <button class="level-node active" type="button" data-level="1"><span>01</span><b>Foundations</b><small>Listen · Repeat · Match</small><em>ACTIVE</em></button>
+            <button class="level-node active" id="level1Node" type="button" data-level="1"><span>01</span><b>Foundations</b><small>Listen · Repeat · Match</small><em id="level1Status">ACTIVE</em></button>
             <div class="level-connector"></div>
-            <button class="level-node locked" type="button" data-level="2" disabled><span>🔒</span><b>Phrase Building</b><small>Build useful phrases</small><em>LOCKED</em></button>
+            <button class="level-node locked" id="level2Node" type="button" data-level="2" disabled><span>🔒</span><b>Phrase Building</b><small>Build useful phrases</small><em id="level2Status">LOCKED</em></button>
             <div class="level-connector"></div>
             <button class="level-node locked" type="button" data-level="3" disabled><span>🔒</span><b>Mini-dialogues</b><small>Real-life conversations</small><em>LOCKED</em></button>
             <div class="level-connector"></div>
             <button class="level-node locked" type="button" data-level="4" disabled><span>🔒</span><b>Mastery Check</b><small>Unit review challenge</small><em>LOCKED</em></button>
           </div>
-          <div class="unit-footer"><div class="unit-sections"><span class="section-done">✓ Section 1 · Completed</span><span class="section-current">● Section 2 · Active</span><span class="section-locked">🔒 Section 3 · Locked</span></div><button class="primary-btn" id="openLessonButton" type="button">START PRACTICING <span>→</span></button></div>
+          <div class="unit-footer"><div class="unit-sections"><span class="section-current" id="section1Status">● Section 1 · Active</span><span class="section-locked" id="section2Status">🔒 Section 2 · Locked</span><span class="section-locked" id="section3Status">🔒 Section 3 · Locked</span></div><button class="primary-btn" id="openLessonButton" type="button">START PRACTICING <span>→</span></button></div>
         </article>
       </section>
       <section class="dashboard-history" id="history"><div class="dashboard-section-heading"><div><span class="eyebrow">YOUR JOURNEY</span><h2>Recent activity</h2></div></div><div id="historyList" class="history-list"><p class="empty-history">Your completed lessons will appear here.</p></div></section>
