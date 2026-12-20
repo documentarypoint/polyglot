@@ -111,6 +111,7 @@ const elements = {
   loginButton: $("loginButton"),
   savePreferencesButton: $("savePreferencesButton"),
   accountButton: $("accountButton"),
+  exploreButton: $("exploreButton"),
 
   grid: $("languageGrid"),
   xp: $("xp"),
@@ -143,6 +144,7 @@ let answered = false;
 let lessonFinished = false;
 let authActionInProgress = false;
 let authMode = "signup";
+let speakingScore = 0;
 
 const LESSON_ID = "punjabi-basics-01";
 
@@ -249,29 +251,29 @@ function getFriendlyError(error) {
 async function showApp(user, profile) {
   currentUser = user;
   currentProfile = profile;
-  elements.welcomeStrip.hidden = false;
-  elements.lessonSection.hidden = false;
-  elements.historySection.hidden = false;
-  elements.headerStats.hidden = false;
-
   selectedLanguage = profile.targetLanguage || "Punjabi";
 
+  $("publicLanding").hidden = true;
+  $("publicFooter").hidden = true;
+  $("publicNav").hidden = true;
+  $("appDashboard").hidden = false;
+  $("lessonOverlay").hidden = true;
+  elements.lessonSection.hidden = true;
+  $("speakingPractice").hidden = true;
+  $("lessonComplete").hidden = true;
+  document.body.classList.remove("modal-open");
+
+  elements.headerStats.hidden = false;
   elements.nativeLanguage.value = profile.nativeLanguage || "";
   elements.targetLanguage.value = selectedLanguage;
   elements.displayName.value = profile.displayName || "";
-
-  elements.accountButton.textContent =
-    user.isAnonymous ? "Guest · Sign out" : "Sign out";
+  elements.accountButton.textContent = user.isAnonymous ? "Guest · Sign out" : "Sign out";
   elements.loginNavButton.hidden = true;
-
-  elements.welcomeTitle.textContent =
-    `Welcome, ${profile.displayName || "Learner"}!`;
-
-  elements.welcomeSubtitle.textContent =
-    `Learning ${selectedLanguage} from ${profile.nativeLanguage}.`;
+  $("dashboardGreeting").textContent = `Welcome back, ${profile.displayName || user.displayName || "Learner"}!`;
+  $("dashboardCourse").textContent = selectedLanguage;
+  $("dashboardLevel").textContent = selectedLanguage === "Punjabi" ? "LEVEL 1 · FOUNDATIONS" : "COURSE COMING SOON";
 
   hideAuthOverlay();
-
   renderLanguages();
   updateLessonHeading();
   await refreshLearningData();
@@ -283,13 +285,17 @@ async function refreshLearningData() {
   try {
     const progress = await loadProgress(currentUser.uid);
 
+    const completed = progress.completedLessons || [];
     elements.xp.textContent = progress.xp || 0;
     elements.streak.textContent = progress.streak || 0;
-    elements.totalXP.textContent = `${progress.xp || 0} XP`;
-    elements.completedCount.textContent =
-      (progress.completedLessons || []).length;
-    elements.historyStreak.textContent =
-      `${progress.streak || 0} days`;
+    $("dashboardXP").textContent = progress.xp || 0;
+    $("dashboardStreak").textContent = progress.streak || 0;
+    $("dashboardLessons").textContent = `${completed.includes(LESSON_ID) ? 1 : 0}/1`;
+    const vocabularyProgress = completed.includes(LESSON_ID) ? 100 : 0;
+    $("skillVocabulary").textContent = vocabularyProgress + "%";
+    $("skillVocabularyBar").style.width = vocabularyProgress + "%";
+    $("skillListening").textContent = vocabularyProgress + "%";
+    $("skillListeningBar").style.width = vocabularyProgress + "%";
 
     const history = await loadLearningHistory(currentUser.uid);
     renderHistory(history);
@@ -517,45 +523,28 @@ async function checkAnswer() {
 }
 
 async function finishLesson() {
-  lessonFinished = true;
-  elements.nextButton.disabled = true;
-  elements.nextButton.textContent = "Saving progress...";
+  if (!currentUser) return;
+  const totalScore = score + (speakingScore >= 75 ? 1 : 0);
+  const totalQuestions = questions.length + 1;
+  const percentage = Math.round((totalScore / totalQuestions) * 100);
+  if (percentage < 75) return;
 
-  elements.progressBar.style.width = "100%";
-  elements.questionCount.textContent = "LESSON COMPLETED";
-  elements.question.textContent = "🎊 Wonderful work!";
-  elements.answers.innerHTML = "";
+  lessonFinished = true;
+  $("speakingPractice").hidden = true;
+  elements.lessonSection.hidden = true;
+  $("lessonComplete").hidden = false;
+  $("lessonCompleteMessage").textContent = "Level 1 completed with " + percentage + "%. Your progress is being saved…";
 
   try {
-    const result = await completeLesson(
-      currentUser.uid,
-      LESSON_ID,
-      score,
-      questions.length
-    );
-
-    const earnedMessage = result.alreadyCompleted
-      ? "This lesson was already completed. Practice again to improve, but XP is awarded only once."
-      : `You earned ${result.earnedXP} XP!`;
-
-    elements.feedback.textContent =
-      `You scored ${score} out of ${questions.length}. ${earnedMessage}`;
-
-    elements.feedback.style.color = "#35a85b";
-    elements.nextButton.textContent = "Practice again";
-    elements.nextButton.disabled = false;
-
+    const result = await completeLesson(currentUser.uid, LESSON_ID, totalScore, totalQuestions);
+    $("lessonCompleteMessage").textContent = result.alreadyCompleted
+      ? "You completed this lesson earlier. Your progress is safe; XP is awarded only once."
+      : `You passed with ${percentage}% and earned ${result.earnedXP} XP. Your next level will unlock when its course content is available.`;
     await refreshLearningData();
   } catch (error) {
     console.error("Lesson save error:", error);
-
-    elements.feedback.textContent =
-      "Your result could not be fully saved. Check your connection and try again.";
-
-    elements.feedback.style.color = "#d45b5b";
-    elements.nextButton.textContent = "Try saving again";
-    elements.nextButton.disabled = false;
-    return;
+    $("lessonCompleteMessage").textContent = "Your result could not be saved. Check your connection and try the lesson again.";
+    lessonFinished = false;
   }
 }
 
@@ -576,16 +565,28 @@ async function handleNextButton() {
     return;
   }
 
-  await finishLesson();
+  $("focusStepLabel").textContent = "STEP 6 OF 6";
+  $("focusStepPercent").textContent = "83%";
+  $("focusProgressBar").style.width = "83%";
+  elements.lessonSection.hidden = true;
+  $("speakingPractice").hidden = false;
+  $("speakingPractice").dataset.state = "ready";
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function resetLesson() {
   currentQuestion = 0;
   selectedAnswer = null;
   score = 0;
+  speakingScore = 0;
   answered = false;
   lessonFinished = false;
-
+  $("lessonComplete").hidden = true;
+  $("speakingPractice").hidden = true;
+  elements.lessonSection.hidden = false;
+  $("focusStepLabel").textContent = "STEP 1 OF 6";
+  $("focusStepPercent").textContent = "0%";
+  $("focusProgressBar").style.width = "0%";
   renderQuestion();
 }
 
@@ -724,9 +725,15 @@ function handleAuthState(user) {
   if (!user) {
     currentUser = null;
     currentProfile = null;
-    elements.welcomeStrip.hidden = true;
+    $("publicLanding").hidden = false;
+    $("publicFooter").hidden = false;
+    $("publicNav").hidden = false;
+    $("appDashboard").hidden = true;
+    $("lessonOverlay").hidden = true;
     elements.lessonSection.hidden = true;
-    elements.historySection.hidden = true;
+    $("speakingPractice").hidden = true;
+    $("lessonComplete").hidden = true;
+    document.body.classList.remove("modal-open");
     elements.headerStats.hidden = true;
     elements.accountButton.textContent = "Start Learning";
     elements.loginNavButton.hidden = false;
@@ -758,6 +765,17 @@ function handleAuthState(user) {
       showAuthOverlay();
       setMessage(getFriendlyError(error), "error");
     });
+}
+
+function openLessonView() {
+  if (!currentUser || selectedLanguage !== "Punjabi") return;
+  resetLesson();
+  $("lessonOverlay").hidden = false;
+  document.body.classList.add("modal-open");
+}
+function closeLessonView() {
+  $("lessonOverlay").hidden = true;
+  document.body.classList.remove("modal-open");
 }
 
 function initializeAppUI() {
@@ -793,6 +811,41 @@ function initializeAppUI() {
   );
 
   elements.accountButton.addEventListener("click", handleAccountButton);
+  $("openLessonButton").addEventListener("click", openLessonView);
+  $("exitLessonButton").addEventListener("click", closeLessonView);
+  $("lessonDoneButton").addEventListener("click", closeLessonView);
+  $("speakingContinueButton").addEventListener("click", finishLesson);
+  $("speakingRestartButton")?.addEventListener("click", () => {
+    resetLesson();
+    $("speakingRestartButton").hidden = true;
+  });
+  $("translationToggle").addEventListener("click", () => {
+    const translation = $("speakingTranslation");
+    const reveal = translation.hidden;
+    translation.hidden = !reveal;
+    $("translationToggle").textContent = reveal ? "Hide translation" : "See translation";
+    $("translationToggle").setAttribute("aria-expanded", String(reveal));
+  });
+  document.addEventListener("polyglot:speaking-result", event => {
+    speakingScore = event.detail.score;
+    const combined = score + (speakingScore >= 75 ? 1 : 0);
+    const percentage = Math.round((combined / (questions.length + 1)) * 100);
+    const continueButton = $("speakingContinueButton");
+    const restartButton = $("speakingRestartButton");
+    if (percentage >= 75) {
+      continueButton.hidden = false;
+      $("speakingResultNote").textContent += " Your full lesson score is " + percentage + "% (75% required).";
+      restartButton.hidden = true;
+    } else if (score < 4) {
+      continueButton.hidden = true;
+      restartButton.hidden = false;
+      $("speakingResultNote").textContent += " Your quiz score also needs improvement. Restart Level 1 to try the full set again.";
+    } else {
+      continueButton.hidden = true;
+      restartButton.hidden = true;
+      $("speakingResultNote").textContent += " You need a 75% speaking match to pass this level. Try again.";
+    }
+  });
   elements.exploreButton.addEventListener("click", () => {
     $("languages").scrollIntoView({ behavior: "smooth" });
   });
