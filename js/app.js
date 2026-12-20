@@ -549,6 +549,8 @@ async function finishLesson() {
   $("speakingPractice").hidden = true;
   elements.lessonSection.hidden = true;
   $("lessonComplete").hidden = false;
+  $("focusStepPercent").textContent = "100%";
+  $("focusProgressBar").style.width = "100%";
   $("lessonCompleteMessage").textContent = "Level 1 completed with " + percentage + "%. Your progress is being saved…";
 
   try {
@@ -790,6 +792,7 @@ function openLessonView() {
   document.body.classList.add("modal-open");
 }
 function closeLessonView() {
+  document.dispatchEvent(new Event("polyglot:exit-lesson"));
   $("lessonOverlay").hidden = true;
   document.body.classList.remove("modal-open");
 }
