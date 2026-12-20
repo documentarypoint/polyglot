@@ -9,6 +9,8 @@ import {
   saveUserProfile
 } from "./auth.js";
 
+import { initSpeakingPractice } from "./speaking-practice.js";
+
 import {
   loadProgress,
   completeLesson,
@@ -809,3 +811,4 @@ function initializeAppUI() {
 }
 
 initializeAppUI();
+initSpeakingPractice();
