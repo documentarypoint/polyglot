@@ -406,15 +406,15 @@ async function selectLanguage(languageName) {
         displayName: elements.displayName.value.trim()
       });
 
-      elements.welcomeSubtitle.textContent =
-        `Learning ${languageName} from ${currentProfile.nativeLanguage}.`;
+      $("dashboardCourse").textContent = languageName;
+      $("dashboardLevel").textContent = languageName === "Punjabi" ? "LEVEL 1 · FOUNDATIONS" : "COURSE COMING SOON";
     } catch (error) {
       console.error("Preference save error:", error);
       setMessage("Could not save language preference.", "error");
     }
   }
 
-  $("lesson").scrollIntoView({ behavior: "smooth" });
+  $("openLessonButton").scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 function updateLessonHeading() {
@@ -428,6 +428,8 @@ function updateLessonHeading() {
     ? "Learn your first Punjabi greeting."
     : "This course is coming soon. Punjabi is our first playable demo.";
 
+  $("openLessonButton").disabled = !isPunjabi;
+  $("openLessonButton").textContent = isPunjabi ? "START PRACTICING →" : "COURSE COMING SOON";
   if (isPunjabi) {
     if (!lessonFinished) renderQuestion();
   } else {
@@ -450,6 +452,11 @@ function renderQuestion() {
 
   elements.questionCount.textContent =
     `QUESTION ${currentQuestion + 1} OF ${questions.length}`;
+  const focusStep = currentQuestion + 1;
+  $("focusStepLabel").textContent = `STEP ${focusStep} OF 6`;
+  const focusPercent = Math.round((currentQuestion / 6) * 100);
+  $("focusStepPercent").textContent = focusPercent + "%";
+  $("focusProgressBar").style.width = focusPercent + "%";
 
   elements.progressBar.style.width =
     `${(currentQuestion / questions.length) * 100}%`;
