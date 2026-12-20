@@ -256,7 +256,7 @@ async function showApp(user, profile) {
   $("lessonComplete").hidden = true;
   document.body.classList.remove("modal-open");
 
-  elements.headerStats.hidden = false;
+  elements.headerStats.hidden = true;
   elements.nativeLanguage.value = profile.nativeLanguage || "";
   elements.targetLanguage.value = selectedLanguage;
   elements.displayName.value = profile.displayName || "";
