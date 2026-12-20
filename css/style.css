@@ -633,6 +633,7 @@ footer p, footer small { color: var(--muted); }
   .lesson-card { padding: 19px; }
   .feature-grid, .progress-summary { grid-template-columns: 1fr; }
   .auth-modal { padding: 23px 19px; }
+  .setup-fields { grid-template-columns: 1fr; }
   .history-item { align-items: flex-start; }
 }
 
