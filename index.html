@@ -36,10 +36,11 @@
   </div>
   <header class="topbar">
     <a class="brand" href="#" aria-label="Polyglot home"><span class="brand-icon">प</span><span>polyglot<span class="brand-dot">.</span><span class="brand-beta">BETA</span></span></a>
-    <nav aria-label="Main navigation"><a href="#languages">Languages</a><a href="#how">How it Works</a><a href="#why">Why Polyglot</a></nav>
+    <nav id="publicNav" aria-label="Main navigation"><a href="#languages">Languages</a><a href="#how">How it Works</a><a href="#why">Why Polyglot</a></nav>
     <div class="header-right"><div class="header-stats" id="headerStats" hidden><span>🔥 <b id="streak">0</b></span><span>⚡ <b id="xp">0</b> XP</span></div><button class="login-nav-btn" id="loginNavButton" type="button">Log in</button><button class="account-button" id="accountButton" type="button">Start Learning</button></div>
   </header>
   <main>
+    <div id="publicLanding">
     <section class="hero" id="home">
       <div class="hero-copy"><span class="eyebrow hero-eyebrow">✦ REAL-WORLD LANGUAGE PRACTICE</span><h1>Speak like a local.<br><span>Unlock the world.</span></h1><p>Explore Hindi, Punjabi, English, Spanish and more. Start with a Punjabi demo, with new courses on the way.</p>
         <div class="hero-actions"><button class="primary-btn" id="heroStartButton" type="button">Start Learning Free <span>→</span></button><a class="secondary-hero-btn" id="exploreButton" href="#languages">Explore Languages <span>↓</span></a></div>
@@ -64,22 +65,62 @@
       <article class="benefit-card"><span class="benefit-icon">🗣️</span><h3>Everyday expressions</h3><p>Focus on useful phrases and natural conversations—not just textbook rules.</p></article>
       <article class="benefit-card"><span class="benefit-icon">🌱</span><h3>Zero-pressure start</h3><p>Try the guest demo or create a free account to keep your progress connected.</p></article>
     </div></section>
-    <section class="welcome-strip" id="welcomeStrip" hidden><div><span class="strip-icon">🎯</span><div><strong id="welcomeTitle">Your language journey starts here</strong><small id="welcomeSubtitle">Pick a language and complete your first lesson.</small></div></div><span class="strip-arrow">↓</span></section>
-    <section class="lesson-section" id="lesson" hidden><div class="lesson-heading"><div><span class="eyebrow">YOUR FIRST STEP</span><h2 id="lessonTitle">Try a Punjabi lesson</h2><p id="lessonSubtitle">Learn your first Punjabi greeting.</p></div><span class="lesson-icon">📚</span></div><div class="lesson-card"><div class="lesson-progress"><span id="progressBar"></span></div><div class="question-count" id="questionCount">QUESTION 1 OF 5</div><h3 id="question">What does “ਸਤ ਸ੍ਰੀ ਅਕਾਲ” mean?</h3><div class="answers" id="answers"></div><p class="feedback" id="feedback" aria-live="polite"></p><button class="primary-btn lesson-next" id="nextButton" disabled type="button">Check answer</button></div>
-      <section class="speaking-practice" id="speakingPractice" aria-labelledby="speakingHeading" data-state="ready">
-        <div class="speaking-heading"><div><span class="eyebrow">SPEAKING PRACTICE · PUNJABI</span><h3 id="speakingHeading">Say it out loud.</h3><p>Listen to the sentence, then repeat it in your own voice.</p></div><span class="speaking-level">LEVEL 1 · GREETINGS</span></div>
-        <div class="speaking-sentence-card"><span class="speaking-label">LISTEN & REPEAT</span><p class="speaking-sentence" lang="pa">ਸਤ ਸ੍ਰੀ ਅਕਾਲ, ਕੀ ਹਾਲ ਹੈ?</p><p class="speaking-translation">Hello, how are you?</p><button class="speaking-listen-btn" id="speakingListenButton" type="button"><span aria-hidden="true">▶</span> Hear the sentence</button></div>
-        <p class="speaking-privacy-note">Your browser’s speech-recognition service processes the microphone input to create a transcript. Polyglot does not upload or save an audio recording. Browser/vendor processing may apply.</p>
-        <div class="speaking-status" id="speakingStatus" role="status" aria-live="polite">Listen to the sample, then tap the microphone.</div>
-        <div class="speaking-state-panel" id="speakingReady"><button class="speaking-mic-btn" id="speakingStartButton" type="button" aria-label="Start speaking practice"><span aria-hidden="true">🎙️</span></button><strong>Tap the mic and repeat</strong><span>Speak naturally. You can stop when you finish.</span></div>
-        <div class="speaking-state-panel" id="speakingRecording" hidden><div class="speaking-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><strong>Listening to you…</strong><span id="speakingTranscript">Listening…</span><button class="speaking-stop-btn" id="speakingStopButton" type="button">Stop recording</button></div>
-        <div class="speaking-checking" id="speakingChecking" hidden><div class="speaking-spinner" aria-hidden="true"></div><strong>Checking your response…</strong><span>Comparing the recognized words with the sample.</span></div>
-        <div class="speaking-result" id="speakingResult" hidden><div class="speaking-score-ring"><strong id="speakingScore">0%</strong><span>ESTIMATED MATCH</span></div><h4 id="speakingResultTitle">Good attempt!</h4><p id="speakingResultNote"></p><div class="speaking-heard"><span>WHAT THE BROWSER HEARD</span><p id="speakingRecognizedText"></p></div><button class="speaking-retry-btn" id="speakingRetryButton" type="button">↻ Try again</button></div>
-        <p class="speaking-score-disclaimer">The match percentage compares speech-to-text output with accepted text variations. It is an estimate—not an objective measure of accent or pronunciation.</p>
+    <section class="app-dashboard" id="appDashboard" hidden>
+      <div class="dashboard-welcome">
+        <div><span class="eyebrow">YOUR LEARNING SPACE</span><h1 id="dashboardGreeting">Welcome back!</h1><p>Small steps, real progress. Keep your language streak going.</p></div>
+        <div class="course-pill"><span>🌾</span><span><b id="dashboardCourse">Punjabi</b><small id="dashboardLevel">LEVEL 1 · FOUNDATIONS</small></span></div>
+      </div>
+      <div class="dashboard-stats">
+        <article><span>🔥</span><b id="dashboardStreak">0</b><small>Day streak</small></article>
+        <article><span>⚡</span><b id="dashboardXP">0</b><small>Total XP</small></article>
+        <article><span>📘</span><b id="dashboardLessons">0/25</b><small>Lessons completed</small></article>
+      </div>
+      <section class="skill-section"><div class="dashboard-section-heading"><div><span class="eyebrow">YOUR SKILL MATRIX</span><h2>Growing every day</h2></div><span>Course overview</span></div>
+        <div class="skill-grid">
+          <article class="skill-card"><span>🗣️</span><div><b>Pronunciation</b><small>Speaking practice</small></div><strong id="skillPronunciation">0%</strong><div class="skill-track"><i id="skillPronunciationBar"></i></div></article>
+          <article class="skill-card"><span>🧩</span><div><b>Vocabulary</b><small>Word meanings</small></div><strong id="skillVocabulary">0%</strong><div class="skill-track"><i id="skillVocabularyBar"></i></div></article>
+          <article class="skill-card"><span>🎧</span><div><b>Listening</b><small>Listen and understand</small></div><strong id="skillListening">0%</strong><div class="skill-track"><i id="skillListeningBar"></i></div></article>
+          <article class="skill-card"><span>✍️</span><div><b>Grammar</b><small>Sentence patterns</small></div><strong id="skillGrammar">0%</strong><div class="skill-track"><i id="skillGrammarBar"></i></div></article>
+        </div>
       </section>
+      <section class="unit-section"><div class="dashboard-section-heading"><div><span class="eyebrow">PUNJABI · UNIT 01</span><h2>Your learning path</h2><p>Complete each level with at least 75% to unlock the next.</p></div><span class="unit-status">IN PROGRESS</span></div>
+        <article class="active-unit-card"><div class="unit-card-top"><div><span class="eyebrow">CONTINUE WHERE YOU LEFT OFF</span><h3>First conversations</h3><p>Greetings, introductions and everyday expressions.</p></div><span class="unit-illustration">🌱</span></div>
+          <div class="level-path" id="levelPath">
+            <button class="level-node active" type="button" data-level="1"><span>01</span><b>Foundations</b><small>Listen · Repeat · Match</small><em>ACTIVE</em></button>
+            <div class="level-connector"></div>
+            <button class="level-node locked" type="button" data-level="2" disabled><span>🔒</span><b>Phrase Building</b><small>Build useful phrases</small><em>LOCKED</em></button>
+            <div class="level-connector"></div>
+            <button class="level-node locked" type="button" data-level="3" disabled><span>🔒</span><b>Mini-dialogues</b><small>Real-life conversations</small><em>LOCKED</em></button>
+            <div class="level-connector"></div>
+            <button class="level-node locked" type="button" data-level="4" disabled><span>🔒</span><b>Mastery Check</b><small>Unit review challenge</small><em>LOCKED</em></button>
+          </div>
+          <div class="unit-footer"><div class="unit-sections"><span class="section-done">✓ Section 1 · Completed</span><span class="section-current">● Section 2 · Active</span><span class="section-locked">🔒 Section 3 · Locked</span></div><button class="primary-btn" id="openLessonButton" type="button">START PRACTICING <span>→</span></button></div>
+        </article>
+      </section>
+      <section class="dashboard-history" id="history"><div class="dashboard-section-heading"><div><span class="eyebrow">YOUR JOURNEY</span><h2>Recent activity</h2></div></div><div id="historyList" class="history-list"><p class="empty-history">Your completed lessons will appear here.</p></div></section>
     </section>
-    <section class="history-section" id="history" hidden><span class="eyebrow">YOUR JOURNEY</span><h2>Your learning progress</h2><div class="progress-summary"><article><span>⚡</span><strong id="totalXP">0 XP</strong><small>Total experience</small></article><article><span>📚</span><strong id="completedCount">0</strong><small>Lessons completed</small></article><article><span>🔥</span><strong id="historyStreak">0 days</strong><small>Learning streak</small></article></div><h3>Recent activity</h3><div id="historyList" class="history-list"><p class="empty-history">Your completed lessons will appear here.</p></div></section>
+    <div class="lesson-overlay" id="lessonOverlay" hidden>
+      <section class="lesson-focus" role="dialog" aria-modal="true" aria-labelledby="lessonTitle">
+        <header class="lesson-focus-header"><button class="lesson-exit" id="exitLessonButton" type="button">× <span>Exit lesson</span></button><div class="focus-progress"><div><span id="focusStepLabel">STEP 1 OF 6</span><b id="focusStepPercent">0%</b></div><div class="focus-progress-track"><i id="focusProgressBar"></i></div></div><span class="focus-course">🌾 PUNJABI · L1</span></header>
+        <div class="lesson-focus-content">
+          <section class="lesson-section" id="lesson"><div class="lesson-heading"><div><span class="eyebrow">LEVEL 1 · FOUNDATIONS</span><h2 id="lessonTitle">Punjabi — First conversations</h2><p id="lessonSubtitle">Choose the correct meaning.</p></div><span class="lesson-icon">📚</span></div><div class="lesson-card"><div class="lesson-progress"><span id="progressBar"></span></div><div class="question-count" id="questionCount">QUESTION 1 OF 5</div><h3 id="question">What does “ਸਤ ਸ੍ਰੀ ਅਕਾਲ” mean?</h3><div class="answers" id="answers"></div><p class="feedback" id="feedback" aria-live="polite"></p><button class="primary-btn lesson-next" id="nextButton" disabled type="button">Check answer</button></div></section>
+          <section class="speaking-practice" id="speakingPractice" aria-labelledby="speakingHeading" data-state="ready" hidden>
+            <div class="speaking-heading"><div><span class="eyebrow">READ AND SPEAK · STEP 6</span><h3 id="speakingHeading">Say it out loud.</h3><p>Listen to the sentence, then repeat it in your own voice.</p></div><span class="speaking-level">PUNJABI · GREETINGS</span></div>
+            <div class="speaking-sentence-card"><span class="speaking-label">YOUR PHRASE</span><p class="speaking-sentence" lang="pa">ਸਤ ਸ੍ਰੀ ਅਕਾਲ, ਕੀ ਹਾਲ ਹੈ?</p><p class="speaking-transliteration">Sat Sri Akaal, ki haal hai?</p><button class="translation-toggle" id="translationToggle" type="button" aria-expanded="false">See translation</button><p class="speaking-translation" id="speakingTranslation" hidden>Hello, how are you?</p><button class="speaking-listen-btn" id="speakingListenButton" type="button"><span aria-hidden="true">▶</span> Hear the sentence</button></div>
+            <p class="speaking-privacy-note">Your browser’s speech-recognition service processes microphone input to create a transcript. Polyglot does not upload or save an audio recording. Browser/vendor processing may apply.</p>
+            <div class="speaking-status" id="speakingStatus" role="status" aria-live="polite">Listen to the sample, then tap the microphone.</div>
+            <div class="speaking-state-panel" id="speakingReady"><button class="speaking-mic-btn" id="speakingStartButton" type="button" aria-label="Start speaking practice"><span aria-hidden="true">🎙️</span></button><strong>Tap the mic and repeat</strong><span>Speak naturally. You can stop when you finish.</span></div>
+            <div class="speaking-state-panel" id="speakingRecording" hidden><div class="speaking-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><strong>Listening to you…</strong><span id="speakingTranscript">Listening…</span><button class="speaking-stop-btn" id="speakingStopButton" type="button">Tap to stop</button></div>
+            <div class="speaking-checking" id="speakingChecking" hidden><div class="speaking-spinner" aria-hidden="true"></div><strong>Analyzing your response…</strong><span>Comparing speech recognition text with the target phrase.</span></div>
+            <div class="speaking-result" id="speakingResult" hidden><div class="speaking-score-ring"><strong id="speakingScore">0%</strong><span>ESTIMATED MATCH</span></div><h4 id="speakingResultTitle">Good attempt!</h4><p id="speakingResultNote"></p><div class="speaking-heard"><span>WHAT THE BROWSER HEARD</span><p id="speakingRecognizedText"></p><p class="speaking-words" id="speakingWordsToPractice"></p></div><button class="speaking-retry-btn" id="speakingRetryButton" type="button">↻ Try again</button><button class="primary-btn speaking-continue-btn" id="speakingContinueButton" type="button" hidden>Continue <span>→</span></button></div>
+            <p class="speaking-score-disclaimer">The match percentage is an estimate based on speech-to-text output. It is not an objective measure of accent or pronunciation.</p>
+          </section>
+          <section class="lesson-complete" id="lessonComplete" hidden><div class="complete-icon">🎉</div><span class="eyebrow">LEVEL COMPLETE</span><h2>Great work!</h2><p id="lessonCompleteMessage">Your progress is saved.</p><button class="primary-btn" id="lessonDoneButton" type="button">Back to dashboard</button></section>
+        </div>
+      </section>
+    </div>
+    </div>
     <section class="bottom-cta"><span class="eyebrow">YOUR NEXT CONVERSATION STARTS HERE</span><h2>Ready to say your first sentence?</h2><p>Start small. Stay curious. See where a new language takes you.</p><button class="primary-btn" id="bottomStartButton" type="button">Start Learning Free <span>→</span></button></section>
   </main>
-  <footer class="site-footer"><a class="brand" href="#"><span class="brand-icon">प</span><span>polyglot<span class="brand-dot">.</span><span class="brand-beta">BETA</span></span></a><p>Built for curious minds and global conversations.</p><small>© 2026 Polyglot · Learn with curiosity.</small></footer>
+  <footer class="site-footer" id="publicFooter"><a class="brand" href="#"><span class="brand-icon">प</span><span>polyglot<span class="brand-dot">.</span><span class="brand-beta">BETA</span></span></a><p>Built for curious minds and global conversations.</p><small>© 2026 Polyglot · Learn with curiosity.</small></footer>
 </body></html>
