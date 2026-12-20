@@ -13,57 +13,54 @@
 <body>
 
   <div class="auth-overlay" id="authOverlay">
-    <section class="auth-modal">
-      <a class="brand modal-brand" href="#">
+    <section class="auth-modal" aria-labelledby="authTitle">
+      <div class="auth-card-glow" aria-hidden="true"></div>
+      <a class="brand modal-brand" href="#" aria-label="Polyglot home">
         <span class="brand-icon">प</span>
         <span>polyglot<span class="brand-dot">.</span></span>
       </a>
 
-      <div id="authIntro">
-        <span class="eyebrow">WELCOME TO POLYGLOT</span>
-        <h2>Start your language journey!</h2>
-        <p>First, tell us which languages you speak and want to learn.</p>
+      <div class="auth-card-heading" id="authIntro">
+        <span class="auth-kicker"><span class="status-dot"></span> YOUR LANGUAGE JOURNEY</span>
+        <h2 id="authTitle">A new language.<br><span>A whole new world.</span></h2>
+        <p>Learn at your pace, build a daily habit, and celebrate every little win.</p>
       </div>
 
       <div class="setup-fields">
-        <label for="displayName">Your name (optional)</label>
-        <input id="displayName" type="text" maxlength="50" placeholder="What should we call you?">
-
-        <label for="nativeLanguage">Your native language</label>
-        <select id="nativeLanguage" required></select>
-
-        <label for="targetLanguage">Language you want to learn</label>
-        <select id="targetLanguage" required></select>
+        <div class="auth-field">
+          <label for="displayName">Your name <span>(optional)</span></label>
+          <input id="displayName" type="text" maxlength="50" autocomplete="name" placeholder="What should we call you?">
+        </div>
+        <div class="auth-field">
+          <label for="nativeLanguage">I speak</label>
+          <select id="nativeLanguage" required></select>
+        </div>
+        <div class="auth-field">
+          <label for="targetLanguage">I want to learn</label>
+          <select id="targetLanguage" required></select>
+        </div>
       </div>
 
-      <div id="authActions">
-        <label for="email">Email address (for an account)</label>
-        <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
-
-        <label for="password">Password</label>
-        <input id="password" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters">
-
-        <button class="primary-btn full-btn" id="guestButton" type="button">
-          Continue as Guest →
-        </button>
-
-        <button class="secondary-btn full-btn" id="registerButton" type="button">
-          Create account
-        </button>
-
-        <button class="text-btn full-btn" id="loginButton" type="button">
-          Already have an account? Log in
-        </button>
+      <div id="authActions" class="auth-actions">
+        <div class="auth-field">
+          <label for="email">Email address</label>
+          <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+        </div>
+        <div class="auth-field">
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters">
+        </div>
+        <button class="primary-btn full-btn auth-primary" id="registerButton" type="button">Create your free account <span>→</span></button>
+        <button class="secondary-btn full-btn auth-guest" id="guestButton" type="button">Continue as Guest</button>
+        <button class="text-btn full-btn auth-login" id="loginButton" type="button">Already have an account? <strong>Sign in</strong></button>
       </div>
 
       <div id="profileSetupActions" hidden>
-        <button class="primary-btn full-btn" id="savePreferencesButton" type="button">
-          Save my preferences →
-        </button>
+        <button class="primary-btn full-btn auth-primary" id="savePreferencesButton" type="button">Save preferences <span>→</span></button>
       </div>
 
       <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
-      <p class="auth-footnote">Your learning progress is saved to your own account.</p>
+      <div class="auth-assurance"><span>🔒</span><span>Your progress stays connected to your own account.</span></div>
     </section>
   </div>
 
