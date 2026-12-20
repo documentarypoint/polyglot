@@ -1,208 +1,73 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fffdf5">
-  <title>Polyglot — Learn India's Languages</title>
-  <meta name="description" content="Discover and learn Indian languages with fun, interactive lessons.">
-  <link rel="stylesheet" href="css/style.css">
-  <script type="module" src="js/app.js"></script>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d16">
+  <title>Polyglot — Speak Without Limits</title>
+  <meta name="description" content="Explore languages, practice real conversations, and build confidence with Polyglot.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"><script type="module" src="js/app.js"></script>
 </head>
 <body>
-
-  <div class="auth-overlay" id="authOverlay">
-    <section class="auth-modal" aria-labelledby="authTitle">
+  <div class="auth-overlay" id="authOverlay" hidden>
+    <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
       <div class="auth-card-glow" aria-hidden="true"></div>
       <button class="auth-close-btn" id="authCloseButton" type="button" aria-label="Close welcome dialog" title="Close">×</button>
-      <a class="brand modal-brand" href="#" aria-label="Polyglot home">
-        <span class="brand-icon">प</span>
-        <span>polyglot<span class="brand-dot">.</span><span class="brand-beta">BETA</span></span>
-      </a>
-
-      <div class="auth-card-heading" id="authIntro">
-        <span class="auth-kicker"><span class="status-dot"></span> ✦ SPEAK WITHOUT LIMITS</span>
-        <h2 id="authTitle">Speak like a local.<br><span>Unlock the world.</span></h2>
-        <p>Master real conversations in 5 minutes a day—no boring grammar drills.</p>
-      </div>
-
+      <a class="brand modal-brand" href="#" aria-label="Polyglot home"><span class="brand-icon">प</span><span>polyglot<span class="brand-dot">.</span><span class="brand-beta">BETA</span></span></a>
+      <div class="auth-card-heading" id="authIntro"><span class="auth-kicker"><span class="status-dot"></span> ✦ SPEAK WITHOUT LIMITS</span><h2 id="authTitle">Speak like a local.<br><span>Unlock the world.</span></h2><p id="authDescription">Master real conversations in 5 minutes a day—no boring grammar drills.</p></div>
       <div class="setup-fields">
-        <div class="auth-field">
-          <label for="displayName">Your name <span>(optional)</span></label>
-          <input id="displayName" type="text" maxlength="50" autocomplete="name" placeholder="Future Polyglot">
-        </div>
-        <div class="auth-field">
-          <label for="nativeLanguage">I speak</label>
-          <select id="nativeLanguage" required></select>
-        </div>
-        <div class="auth-field">
-          <label for="targetLanguage">I want to master</label>
-          <select id="targetLanguage" required></select>
-        </div>
+        <div class="auth-field"><label for="displayName">Your name <span>(optional)</span></label><input id="displayName" type="text" maxlength="50" autocomplete="name" placeholder="Future Polyglot"></div>
+        <div class="auth-field"><label for="nativeLanguage">I speak</label><select id="nativeLanguage" required></select></div>
+        <div class="auth-field"><label for="targetLanguage">I want to master</label><select id="targetLanguage" required></select></div>
       </div>
-
       <div id="authActions" class="auth-actions">
-        <div class="auth-field">
-          <label for="email">Work or personal email</label>
-          <input id="email" type="email" autocomplete="email" placeholder="you@domain.com">
-        </div>
-        <div class="auth-field">
-          <label for="password">Create password</label>
-          <input id="password" type="password" autocomplete="current-password" minlength="6" placeholder="6+ characters for security">
-        </div>
+        <div class="auth-field"><label for="email">Work or personal email</label><input id="email" type="email" autocomplete="email" placeholder="you@domain.com"></div>
+        <div class="auth-field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="6" placeholder="6+ characters for security"></div>
         <button class="primary-btn full-btn auth-primary" id="registerButton" type="button">Start Learning Free <span>→</span></button>
         <p class="auth-free-note">Free forever <span>•</span> No credit card required</p>
         <button class="secondary-btn full-btn auth-guest" id="guestButton" type="button">Try Demo as Guest</button>
         <button class="text-btn full-btn auth-login" id="loginButton" type="button">Already a member? <strong>Log in</strong></button>
       </div>
-
-      <div id="profileSetupActions" hidden>
-        <button class="primary-btn full-btn auth-primary" id="savePreferencesButton" type="button">Save preferences <span>→</span></button>
-      </div>
-
+      <div id="profileSetupActions" hidden><button class="primary-btn full-btn auth-primary" id="savePreferencesButton" type="button">Save preferences <span>→</span></button></div>
       <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
       <div class="auth-assurance"><span>🔒</span><span>Your progress stays connected to your own account.</span></div>
     </section>
   </div>
-
   <header class="topbar">
-    <a class="brand" href="#">
-      <span class="brand-icon">प</span>
-      <span>polyglot<span class="brand-dot">.</span></span>
-    </a>
-
-    <nav>
-      <a href="#languages">Languages</a>
-      <a href="#lesson">Lessons</a>
-      <a href="#history">My progress</a>
-      <a href="#how">How it works</a>
-    </nav>
-
-    <div class="header-right">
-      <div class="header-stats">
-        <span>🔥 <b id="streak">0</b></span>
-        <span>⚡ <b id="xp">0</b> XP</span>
-      </div>
-      <button class="account-button" id="accountButton" type="button">Account</button>
-    </div>
+    <a class="brand" href="#" aria-label="Polyglot home"><span class="brand-icon">प</span><span>polyglot<span class="brand-dot">.</span><span class="brand-beta">BETA</span></span></a>
+    <nav aria-label="Main navigation"><a href="#languages">Languages</a><a href="#how">How it Works</a><a href="#why">Why Polyglot</a></nav>
+    <div class="header-right"><div class="header-stats" id="headerStats" hidden><span>🔥 <b id="streak">0</b></span><span>⚡ <b id="xp">0</b> XP</span></div><button class="login-nav-btn" id="loginNavButton" type="button">Log in</button><button class="account-button" id="accountButton" type="button">Start Learning</button></div>
   </header>
-
   <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <span class="eyebrow">🇮🇳 INDIA SPEAKS MANY LANGUAGES</span>
-        <h1>One country.<br><span>Many voices.</span><br>Start speaking.</h1>
-        <p>Explore India's beautiful languages through short, fun and interactive lessons.</p>
-        <a class="primary-btn" href="#languages">Explore languages <span>→</span></a>
-        <div class="hero-note">✨ Beginner friendly · Learn at your own pace</div>
+    <section class="hero" id="home">
+      <div class="hero-copy"><span class="eyebrow hero-eyebrow">✦ AI-POWERED LANGUAGE IMMERSION</span><h1>Speak like a local.<br><span>Unlock the world.</span></h1><p>Master real-world conversations in Hindi, Punjabi, English, Spanish and more—in just 5 minutes a day.</p>
+        <div class="hero-actions"><button class="primary-btn" id="heroStartButton" type="button">Start Learning Free <span>→</span></button><a class="secondary-hero-btn" id="exploreButton" href="#languages">Explore Languages <span>↓</span></a></div>
+        <div class="hero-note"><span>✦</span> Bite-sized practice · Learn at your own pace · Free to start</div>
       </div>
-
-      <div class="hero-art">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="language-bubble bubble-one">नमस्ते</div>
-        <div class="language-bubble bubble-two">ਸਤ ਸ੍ਰੀ ਅਕਾਲ</div>
-        <div class="language-bubble bubble-three">வணக்கம்</div>
-        <div class="hero-mascot">🦜</div>
-        <div class="floating-star star-one">✦</div>
-        <div class="floating-star star-two">✧</div>
-      </div>
+      <div class="hero-visual" aria-label="A preview of a language practice card"><div class="visual-glow"></div><div class="preview-card">
+        <div class="preview-topline"><span class="preview-live-dot"></span> A LITTLE LANGUAGE MAGIC <span class="preview-spark">✦</span></div>
+        <div class="preview-language-label">HINDI <span>·</span> EVERYDAY GREETING</div><p class="preview-script" lang="hi">नमस्ते, क्या हाल है?</p><p class="preview-translation">Hello, how are you?</p>
+        <div class="preview-divider"><span>TRY ANOTHER LANGUAGE</span></div><div class="preview-language-label">PUNJABI <span>·</span> ਪੰਜਾਬੀ</div><p class="preview-script punjabi-script" lang="pa">ਸਤ ਸ੍ਰੀ ਅਕਾਲ, ਕੀ ਹਾਲ ਹੈ?</p>
+        <button class="audio-preview-btn" id="previewAudioButton" type="button"><span>▶</span> Hear a sample <small>Audio preview</small></button>
+      </div><span class="floating-chip chip-one">Hola! ✨</span><span class="floating-chip chip-two">Bonjour!</span><span class="visual-orbit orbit-a"></span><span class="visual-orbit orbit-b"></span></div>
     </section>
-
-    <section class="welcome-strip">
-      <div>
-        <span class="strip-icon">🎯</span>
-        <div>
-          <strong id="welcomeTitle">Your language journey starts here</strong>
-          <small id="welcomeSubtitle">Pick a language and complete your first lesson.</small>
-        </div>
-      </div>
-      <span class="strip-arrow">↓</span>
-    </section>
-
-    <section class="languages-section" id="languages">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">FIND YOUR VOICE</span>
-          <h2>Choose a language</h2>
-          <p>Which language would you love to learn?</p>
-        </div>
-        <span class="language-count">22 scheduled languages</span>
-      </div>
-
-      <div class="language-grid" id="languageGrid"></div>
-    </section>
-
-    <section class="lesson-section" id="lesson">
-      <div class="lesson-heading">
-        <div>
-          <span class="eyebrow">YOUR FIRST STEP</span>
-          <h2 id="lessonTitle">Try a Punjabi lesson</h2>
-          <p id="lessonSubtitle">Learn your first Punjabi greeting.</p>
-        </div>
-        <span class="lesson-icon">📚</span>
-      </div>
-
-      <div class="lesson-card">
-        <div class="lesson-progress"><span id="progressBar"></span></div>
-        <div class="question-count" id="questionCount">QUESTION 1 OF 5</div>
-        <h3 id="question">What does “ਸਤ ਸ੍ਰੀ ਅਕਾਲ” mean?</h3>
-        <div class="answers" id="answers"></div>
-        <p class="feedback" id="feedback" aria-live="polite"></p>
-        <button class="primary-btn lesson-next" id="nextButton" disabled type="button">
-          Check answer
-        </button>
-      </div>
-    </section>
-
-    <section class="history-section" id="history">
-      <span class="eyebrow">YOUR JOURNEY</span>
-      <h2>Your learning progress</h2>
-
-      <div class="progress-summary">
-        <article>
-          <span>⚡</span>
-          <strong id="totalXP">0 XP</strong>
-          <small>Total experience</small>
-        </article>
-        <article>
-          <span>📚</span>
-          <strong id="completedCount">0</strong>
-          <small>Lessons completed</small>
-        </article>
-        <article>
-          <span>🔥</span>
-          <strong id="historyStreak">0 days</strong>
-          <small>Learning streak</small>
-        </article>
-      </div>
-
-      <h3>Recent activity</h3>
-      <div id="historyList" class="history-list">
-        <p class="empty-history">Your completed lessons will appear here.</p>
-      </div>
-    </section>
-
-    <section class="how-section" id="how">
-      <span class="eyebrow">LEARNING MADE FUN</span>
-      <h2>Small lessons. Big progress.</h2>
-      <div class="feature-grid">
-        <article><span>🎮</span><h3>Learn by playing</h3><p>Interactive questions make practice enjoyable.</p></article>
-        <article><span>⚡</span><h3>Earn XP</h3><p>Celebrate every lesson you complete.</p></article>
-        <article><span>🌏</span><h3>Explore India</h3><p>Discover languages and cultures across India.</p></article>
-      </div>
-    </section>
+    <section class="trust-row"><div><strong>5 min</strong><span>daily practice</span></div><div><strong>Real words</strong><span>everyday conversations</span></div><div><strong>Go at your pace</strong><span>no pressure learning</span></div></section>
+    <section class="languages-section" id="languages"><div class="section-heading"><div><span class="eyebrow">FIND YOUR NEXT HELLO</span><h2>Explore languages</h2><p>Choose a language that opens a new door.</p></div><span class="language-count">More languages coming over time</span></div><div class="language-grid" id="languageGrid"></div><p class="section-footnote">Punjabi is the first playable demo. Other courses are being prepared—no made-up lesson counts, just honest progress.</p></section>
+    <section class="how-section" id="how"><div class="section-heading centered-heading"><div><span class="eyebrow">YOUR JOURNEY, MADE SIMPLE</span><h2>Three steps to a new voice.</h2><p>A little practice can take you a long way.</p></div></div><div class="steps-grid">
+      <article class="step-card"><span class="step-number">01</span><div class="step-icon">🌍</div><h3>Pick your vibe</h3><p>Choose the language you speak and the one you want to learn.</p></article>
+      <article class="step-card"><span class="step-number">02</span><div class="step-icon">💬</div><h3>Practice in small sprints</h3><p>Build confidence with bite-sized, real-life words and conversations.</p></article>
+      <article class="step-card"><span class="step-number">03</span><div class="step-icon">🔥</div><h3>Keep your momentum</h3><p>Track your learning progress and celebrate every step forward.</p></article>
+    </div></section>
+    <section class="why-section" id="why"><div class="why-heading"><span class="eyebrow">A BETTER WAY TO BEGIN</span><h2>Learning that fits real life.</h2><p>Useful language practice, without the pressure.</p></div><div class="benefit-grid">
+      <article class="benefit-card benefit-large"><span class="benefit-icon">⚡</span><div><h3>Bite-sized by design</h3><p>Short practice sessions make it easier to build a learning habit, even on busy days.</p></div><span class="benefit-decoration">05</span></article>
+      <article class="benefit-card"><span class="benefit-icon">🗣️</span><h3>Everyday expressions</h3><p>Focus on useful phrases and natural conversations—not just textbook rules.</p></article>
+      <article class="benefit-card"><span class="benefit-icon">🌱</span><h3>Zero-pressure start</h3><p>Try the guest demo or create a free account to keep your progress connected.</p></article>
+    </div></section>
+    <section class="welcome-strip" id="welcomeStrip" hidden><div><span class="strip-icon">🎯</span><div><strong id="welcomeTitle">Your language journey starts here</strong><small id="welcomeSubtitle">Pick a language and complete your first lesson.</small></div></div><span class="strip-arrow">↓</span></section>
+    <section class="lesson-section" id="lesson" hidden><div class="lesson-heading"><div><span class="eyebrow">YOUR FIRST STEP</span><h2 id="lessonTitle">Try a Punjabi lesson</h2><p id="lessonSubtitle">Learn your first Punjabi greeting.</p></div><span class="lesson-icon">📚</span></div><div class="lesson-card"><div class="lesson-progress"><span id="progressBar"></span></div><div class="question-count" id="questionCount">QUESTION 1 OF 5</div><h3 id="question">What does “ਸਤ ਸ੍ਰੀ ਅਕਾਲ” mean?</h3><div class="answers" id="answers"></div><p class="feedback" id="feedback" aria-live="polite"></p><button class="primary-btn lesson-next" id="nextButton" disabled type="button">Check answer</button></div></section>
+    <section class="history-section" id="history" hidden><span class="eyebrow">YOUR JOURNEY</span><h2>Your learning progress</h2><div class="progress-summary"><article><span>⚡</span><strong id="totalXP">0 XP</strong><small>Total experience</small></article><article><span>📚</span><strong id="completedCount">0</strong><small>Lessons completed</small></article><article><span>🔥</span><strong id="historyStreak">0 days</strong><small>Learning streak</small></article></div><h3>Recent activity</h3><div id="historyList" class="history-list"><p class="empty-history">Your completed lessons will appear here.</p></div></section>
+    <section class="bottom-cta"><span class="eyebrow">YOUR NEXT CONVERSATION STARTS HERE</span><h2>Ready to say your first sentence?</h2><p>Start small. Stay curious. See where a new language takes you.</p><button class="primary-btn" id="bottomStartButton" type="button">Start Learning Free <span>→</span></button></section>
   </main>
-
-  <footer>
-    <a class="brand" href="#">
-      <span class="brand-icon">प</span>
-      <span>polyglot<span class="brand-dot">.</span></span>
-    </a>
-    <p>Made with curiosity and love for India's languages.</p>
-    <small>Learning project · Version 1.1</small>
-  </footer>
-
-</body>
-</html>
+  <footer class="site-footer"><a class="brand" href="#"><span class="brand-icon">प</span><span>polyglot<span class="brand-dot">.</span><span class="brand-beta">BETA</span></span></a><p>Built for curious minds and global conversations.</p><small>© 2026 Polyglot · Learn with curiosity.</small></footer>
+</body></html>
