@@ -15,7 +15,20 @@ import {
   loadLearningHistory
 } from "./progress.js";
 
+const featuredLanguages = [
+  { name: "English", native: "English", emoji: "🌐", tagline: "Global conversations & confidence", status: "COMING SOON" },
+  { name: "Hindi", native: "हिन्दी", emoji: "🇮🇳", tagline: "Everyday desi conversations", status: "COMING SOON" },
+  { name: "Punjabi", native: "ਪੰਜਾਬੀ", emoji: "🌾", tagline: "Culture, greetings & local expressions", status: "PLAYABLE DEMO" },
+  { name: "Spanish", native: "Español", emoji: "🌎", tagline: "Travel & everyday expressions", status: "COMING SOON" },
+  { name: "French", native: "Français", emoji: "🥐", tagline: "Art, travel & essential phrases", status: "COMING SOON" },
+  { name: "Japanese", native: "日本語", emoji: "🗾", tagline: "Culture & everyday essentials", status: "COMING SOON" }
+];
+
 const languages = [
+  { name: "English", native: "English", emoji: "🌐" },
+  { name: "Spanish", native: "Español", emoji: "🌎" },
+  { name: "French", native: "Français", emoji: "🥐" },
+  { name: "Japanese", native: "日本語", emoji: "🗾" },
   { name: "Hindi", native: "हिन्दी", emoji: "🇮🇳" },
   { name: "Punjabi", native: "ਪੰਜਾਬੀ", emoji: "🌾" },
   { name: "Bengali", native: "বাংলা", emoji: "🐯" },
@@ -73,6 +86,16 @@ const $ = (id) => document.getElementById(id);
 const elements = {
   authOverlay: $("authOverlay"),
   authCloseButton: $("authCloseButton"),
+  loginNavButton: $("loginNavButton"),
+  heroStartButton: $("heroStartButton"),
+  bottomStartButton: $("bottomStartButton"),
+  previewAudioButton: $("previewAudioButton"),
+  headerStats: $("headerStats"),
+  welcomeStrip: $("welcomeStrip"),
+  lessonSection: $("lesson"),
+  historySection: $("history"),
+  authTitle: $("authTitle"),
+  authDescription: $("authDescription"),
   authActions: $("authActions"),
   profileSetupActions: $("profileSetupActions"),
   authMessage: $("authMessage"),
@@ -117,6 +140,7 @@ let score = 0;
 let answered = false;
 let lessonFinished = false;
 let authActionInProgress = false;
+let authMode = "signup";
 
 const LESSON_ID = "punjabi-basics-01";
 
@@ -166,7 +190,20 @@ function populateLanguageSelects() {
   elements.targetLanguage.innerHTML = options;
 }
 
-function showAuthOverlay() {
+function showAuthOverlay(targetLanguage = "", mode = "signup") {
+  authMode = mode;
+  if (targetLanguage) {
+    elements.targetLanguage.value = targetLanguage;
+    selectedLanguage = targetLanguage;
+  }
+  elements.authTitle.innerHTML = mode === "login"
+    ? 'Welcome back.<br><span>Your next conversation awaits.</span>'
+    : 'Speak like a local.<br><span>Unlock the world.</span>';
+  elements.authDescription.textContent = mode === "login"
+    ? "Log in to pick up where your language journey left off."
+    : "Master real conversations in 5 minutes a day—no boring grammar drills.";
+  elements.registerButton.hidden = mode === "login";
+  elements.guestButton.hidden = mode === "login";
   elements.authOverlay.hidden = false;
   document.body.classList.add("modal-open");
   elements.authActions.hidden = false;
@@ -210,6 +247,10 @@ function getFriendlyError(error) {
 async function showApp(user, profile) {
   currentUser = user;
   currentProfile = profile;
+  elements.welcomeStrip.hidden = false;
+  elements.lessonSection.hidden = false;
+  elements.historySection.hidden = false;
+  elements.headerStats.hidden = false;
 
   selectedLanguage = profile.targetLanguage || "Punjabi";
 
@@ -219,6 +260,7 @@ async function showApp(user, profile) {
 
   elements.accountButton.textContent =
     user.isAnonymous ? "Guest · Sign out" : "Sign out";
+  elements.loginNavButton.hidden = true;
 
   elements.welcomeTitle.textContent =
     `Welcome, ${profile.displayName || "Learner"}!`;
@@ -299,7 +341,7 @@ function renderHistory(history) {
 function renderLanguages() {
   elements.grid.innerHTML = "";
 
-  languages.forEach(language => {
+  featuredLanguages.forEach(language => {
     const button = document.createElement("button");
     button.className = "language-card";
     button.type = "button";
@@ -320,10 +362,17 @@ function renderLanguages() {
     native.className = "language-native";
     native.textContent = language.native;
 
-    button.append(emoji, name, native);
+    const tagline = document.createElement("span");
+    tagline.className = "language-tagline";
+    tagline.textContent = language.tagline;
+    const status = document.createElement("span");
+    status.className = "language-status";
+    status.textContent = language.status;
+    button.append(emoji, name, native, tagline, status);
 
     button.addEventListener("click", () => {
-      selectLanguage(language.name);
+      if (!currentUser) showAuthOverlay(language.name, "signup");
+      else selectLanguage(language.name);
     });
 
     elements.grid.appendChild(button);
@@ -331,6 +380,10 @@ function renderLanguages() {
 }
 
 async function selectLanguage(languageName) {
+  if (!currentUser) {
+    showAuthOverlay(languageName, "signup");
+    return;
+  }
   selectedLanguage = languageName;
   elements.targetLanguage.value = languageName;
 
@@ -669,7 +722,13 @@ function handleAuthState(user) {
   if (!user) {
     currentUser = null;
     currentProfile = null;
-    showAuthOverlay();
+    elements.welcomeStrip.hidden = true;
+    elements.lessonSection.hidden = true;
+    elements.historySection.hidden = true;
+    elements.headerStats.hidden = true;
+    elements.accountButton.textContent = "Start Learning";
+    elements.loginNavButton.hidden = false;
+    hideAuthOverlay();
     return;
   }
 
@@ -703,12 +762,26 @@ function initializeAppUI() {
   populateLanguageSelects();
 
   elements.guestButton.addEventListener("click", handleGuestLogin);
-  elements.authCloseButton.addEventListener("click", () => {
-    if (currentUser && currentProfile?.nativeLanguage && currentProfile?.targetLanguage) {
-      hideAuthOverlay();
+  elements.authCloseButton.addEventListener("click", hideAuthOverlay);
+  elements.loginNavButton.addEventListener("click", () => showAuthOverlay("", "login"));
+  elements.heroStartButton.addEventListener("click", () => showAuthOverlay("", "signup"));
+  elements.bottomStartButton.addEventListener("click", () => showAuthOverlay("", "signup"));
+  elements.authOverlay.addEventListener("click", event => {
+    if (event.target === elements.authOverlay && !authActionInProgress) hideAuthOverlay();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !elements.authOverlay.hidden && !authActionInProgress) hideAuthOverlay();
+  });
+  elements.previewAudioButton.addEventListener("click", () => {
+    if (!("speechSynthesis" in window)) {
+      setMessage("Audio preview is not supported by this browser.");
       return;
     }
-    setMessage("Please sign in or continue as a guest to start learning.", "error");
+    window.speechSynthesis.cancel();
+    const greeting = new SpeechSynthesisUtterance("Namaste, kya haal hai?");
+    greeting.lang = "hi-IN";
+    greeting.rate = 0.88;
+    window.speechSynthesis.speak(greeting);
   });
   elements.registerButton.addEventListener("click", handleRegistration);
   elements.loginButton.addEventListener("click", handleLogin);
@@ -718,6 +791,9 @@ function initializeAppUI() {
   );
 
   elements.accountButton.addEventListener("click", handleAccountButton);
+  elements.exploreButton.addEventListener("click", () => {
+    $("languages").scrollIntoView({ behavior: "smooth" });
+  });
   elements.nextButton.addEventListener("click", handleNextButton);
 
   elements.targetLanguage.addEventListener("change", () => {
